@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>VA-COD PH Offline</title>
+</head>
+<body>
+  <header class="appbar">
+    <div>
+      <h1>VA-COD PH</h1>
+      <p>Offline verbal autopsy decision support for unattended deaths</p>
+    </div>
+    <button id="installBtn" hidden>Install</button>
+  </header>
+
+  <main class="layout">
+    <section class="card warning">
+      <h2>Use note</h2>
+      <p>This tool supports clinical review. It does not replace a physician’s judgment, autopsy, police/medico-legal investigation, or official civil registry coding. For injury, poisoning, unknown, suspicious, sudden unexplained, or violent deaths, refer for medico-legal evaluation.</p>
+    </section>
+
+    <section class="grid2">
+      <form id="vaForm" class="card">
+        <h2>1. Case details</h2>
+        <label>Name of deceased <input name="name" placeholder="Optional" /></label>
+        <label>Age <input name="age" type="number" min="0" max="120" /></label>
+        <label>Sex
+          <select name="sex"><option></option><option>Male</option><option>Female</option></select>
+        </label>
+        <label>Place of death
+          <select name="place"><option>Home</option><option>On route to health facility</option><option>Other place</option><option>Unknown</option></select>
+        </label>
+        <label>Date of death <input name="dod" type="date" /></label>
+        <label>Respondent relationship <input name="respondent" placeholder="e.g., spouse, child, neighbor" /></label>
+        <label class="wide">Narrative / history from respondent
+          <textarea name="narrative" rows="5" placeholder="Summarize illness before death, prior diagnosis, medicines, hospital/clinic records, and events immediately before death."></textarea>
+        </label>
+
+        <h2>2. Known diagnoses / records</h2>
+        <div class="checks" id="diagnoses"></div>
+
+        <h2>3. Symptoms before death</h2>
+        <div class="checks" id="symptoms"></div>
+
+        <h2>4. Risk factors and red flags</h2>
+        <div class="checks" id="risks"></div>
+
+        <div class="actions">
+          <button type="button" id="analyzeBtn">Analyze cause of death</button>
+          <button type="button" id="saveBtn" class="secondary">Save case offline</button>
+          <button type="reset" class="ghost">Clear form</button>
+        </div>
+      </form>
+
+      <section class="card results">
+        <h2>Analysis</h2>
+        <div id="resultBox" class="empty">Complete the verbal autopsy form, then tap Analyze.</div>
+      </section>
+    </section>
+
+    <section class="card">
+      <h2>Saved cases on this iPad</h2>
+      <div class="actions"><button id="loadCasesBtn" class="secondary">Refresh saved cases</button><button id="exportAllBtn" class="ghost">Export saved cases JSON</button></div>
+      <div id="casesList" class="cases"></div>
+    </section>
+  </main>
+
+  <template id="checkTpl"><label class="check"><input type="checkbox" /><span></span></label></template>
+  <script src="app.js"></script>
+</body>
+</html>
